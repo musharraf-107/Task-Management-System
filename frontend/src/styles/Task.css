@@ -1,0 +1,149 @@
+/* TASKS PAGE — kanban board (Tasks.tsx + TaskCard) */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.column {
+  background: var(--surface-warm);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--r-md);
+  padding: 14px 12px;
+}
+
+/* Subtle precious-stone color coding per workflow column */
+.column:nth-child(1) { border-top-color: #8f8a80; } /* Raw / Backlog - Pearl */
+.column:nth-child(2) { border-top-color: #c9a45c; } /* Design / Assigned - Citrine Gold */
+.column:nth-child(3) { border-top-color: #2b5b84; } /* In Progress - Sapphire */
+.column:nth-child(4) { border-top-color: #7c4d8a; } /* QC / Review - Amethyst */
+.column:nth-child(5) { border-top-color: #1a6b4d; } /* Completed - Emerald */
+
+.column h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+
+.column h2::before {
+  content: "◆";
+  font-size: 0.55rem;
+  color: var(--gold-deep);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-card);
+  overflow-wrap: anywhere;
+  transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--gold);
+}
+
+.card h3 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.card p {
+  margin: 3px 0;
+  font-size: 0.83rem;
+  color: var(--ink-soft);
+}
+
+.delegate {
+  width: 100%;
+  min-height: 38px;
+  margin-top: 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--canvas);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.84rem;
+}
+
+.card details {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--surface-warm);
+  font-size: 0.83rem;
+  color: var(--ink-soft);
+}
+
+.card details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--emerald);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.actions button {
+  flex: 1;
+  min-height: 36px;
+  padding: 7px 10px;
+  font-size: 0.8rem;
+}
+
+.actions button.danger {
+  background: var(--ruby-soft);
+  color: var(--ruby);
+  border: 1px solid var(--ruby-line);
+}
+
+.actions button.danger:hover {
+  background: var(--ruby);
+  color: #fff;
+  border-color: var(--ruby);
+}
+
+.card .feedback {
+  width: 100%;
+  margin-top: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ruby);
+}
+
+@media (max-width: 1200px) {
+  .board {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+}
+
+.column { max-height: 75dvh; overflow-y: auto; }

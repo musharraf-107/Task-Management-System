@@ -1,0 +1,682 @@
+/* ==========================================================================
+   ZARKAN JEWELLERY — Haute Joaillerie Workspace
+   Concept: Royal Emerald, Burnished Brass & Silk Parchment
+   (Sidebar = TaskFlow green theme, neeche "TASKFLOW SIDEBAR" section mein)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap');
+
+:root {
+  /* Royal Emerald Shell */
+  --emerald-deep: #0a1f1a;
+  --emerald: #102e26;
+  --emerald-light: #184237;
+  --emerald-tint: rgba(16, 46, 38, 0.06);
+
+  /* Burnished Brass / Antique Gold */
+  --gold: #c9a45c;
+  --gold-bright: #e3c687;
+  --gold-deep: #9c7938;
+  --gold-glass: rgba(201, 164, 92, 0.14);
+  --gold-border: rgba(201, 164, 92, 0.32);
+
+  /* Silk Parchment Surfaces */
+  --canvas: #f9f6f0;
+  --surface: #ffffff;
+  --surface-warm: #f3eee5;
+  --surface-hover: #fbf8f3;
+
+  /* Ink Hierarchy */
+  --ink: #171c1a;
+  --ink-soft: #4e5854;
+  --ink-muted: #828c87;
+
+  /* Architectural Hairlines */
+  --line: #e5ddd0;
+  --line-strong: #d2c6b4;
+
+  /* Precious Stone Semantics */
+  --ruby: #9e2235;
+  --ruby-soft: #fcf0f2;
+  --ruby-line: #efc8ce;
+  --jade: #1a6b4d;
+  --jade-soft: #eaf6f0;
+
+  /* Geometry & Motion */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --shadow-card: 0 2px 6px rgba(10, 31, 26, 0.04), 0 1px 2px rgba(10, 31, 26, 0.03);
+  --shadow-lift: 0 12px 28px rgba(10, 31, 26, 0.09), 0 2px 6px rgba(10, 31, 26, 0.04);
+  --shadow-dock: 0 16px 36px rgba(10, 31, 26, 0.22);
+  --ring: 0 0 0 3px rgba(201, 164, 92, 0.32);
+  --ease: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Typography */
+  --font-display: 'Bodoni Moda', Georgia, serif;
+  --font-ui: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* TaskFlow Sidebar Greens */
+  --tf-green-900: #04301e;
+  --tf-green-800: #07422a;
+  --tf-green-700: #0b5a38;
+  --tf-green-500: #1f9d62;
+  --tf-green-400: #2fb673;
+  --tf-green-200: #bfe6d0;
+  --tf-green-100: #e4f4ea;
+  --tf-text: #eaf5ee;
+  --tf-text-soft: rgba(234, 245, 238, 0.72);
+  --tf-line: rgba(255, 255, 255, 0.14);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  background-color: var(--canvas);
+  background-image: radial-gradient(circle at 100% 0%, rgba(201, 164, 92, 0.07) 0%, transparent 42%);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--gold-bright);
+  color: var(--emerald-deep);
+}
+
+/* Precision Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+}
+
+/* Base Buttons */
+button {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: var(--emerald);
+  color: #f8f4ec;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background var(--ease), color var(--ease), border-color var(--ease), transform var(--ease), box-shadow var(--ease);
+}
+
+button:hover:not(:disabled) {
+  background: var(--emerald-light);
+  box-shadow: var(--shadow-card);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+/* ==========================================================================
+   1. Login — Jewellery Velvet Box Presentation
+   ========================================================================== */
+.login {
+  position: relative;
+  width: min(100% - 32px, 410px);
+  margin: 10vh auto;
+  padding: 44px 36px 36px;
+  display: grid;
+  gap: 14px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lift);
+  overflow: hidden;
+}
+
+/* Signature brass hairline frame inside login */
+.login::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--emerald) 0%, var(--gold) 50%, var(--emerald) 100%);
+}
+
+.login h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 6vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: var(--emerald-deep);
+}
+
+.login input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--canvas);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  transition: border-color var(--ease), background var(--ease);
+}
+
+.login input:focus {
+  background: var(--surface);
+  border-color: var(--gold);
+}
+
+.login button {
+  background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-deep) 100%);
+  border-color: var(--gold-border);
+  color: var(--gold-bright);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.82rem;
+}
+
+.login button:hover {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+  color: var(--emerald-deep);
+  border-color: var(--gold);
+}
+
+.google-button {
+  justify-self: center;
+  min-height: 44px;
+  margin-top: 4px;
+}
+
+.error {
+  color: var(--ruby);
+  font-size: 0.86rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* ==========================================================================
+   2. App Shell
+   (purane aside / aside h2 / aside p / aside button / nav / nav a rules
+    hata diye gaye hain — unki jagah neeche TASKFLOW SIDEBAR section hai)
+   ========================================================================== */
+.app {
+  display: flex;
+  min-height: 100dvh;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 32px 36px;
+}
+
+main > h1,
+main > h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--emerald-deep);
+  margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  .app {
+    flex-direction: column;
+  }
+  main {
+    padding: 18px 16px;
+  }
+}
+
+/* ==========================================================================
+   3. Urgent Ruby Banner
+   ========================================================================== */
+.urgent-bar {
+  margin: 0 0 20px;
+  padding: 14px 18px;
+  background: var(--ruby-soft);
+  border: 1px solid var(--ruby-line);
+  border-left: 4px solid var(--ruby);
+  border-radius: var(--r-sm);
+  color: #701624;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+  box-shadow: var(--shadow-card);
+}
+
+.urgent-bar a {
+  color: var(--ruby);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Shared: empty-state box (Tasks, Chat, ...) */
+.empty {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  text-align: center;
+  padding: 20px 10px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* ==========================================================================
+   7. Executive Dashboard & Ledger List
+   ========================================================================== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.stat {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 22px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-card);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  overflow: hidden;
+}
+
+.stat::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--gold) 0%, var(--emerald) 100%);
+}
+
+.stat strong {
+  font-family: var(--font-display);
+  font-size: 2.45rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--emerald-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.list {
+  max-width: 540px;
+  padding: 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--surface-warm);
+  font-size: 0.92rem;
+  transition: background var(--ease);
+}
+
+.list li:last-child {
+  border-bottom: 0;
+}
+
+.list li:hover {
+  background: var(--surface-hover);
+}
+
+.stat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.stat.has-urgent { border: 1px solid #b3261e; }
+.urgent-plus { min-height: 32px; padding: 2px 10px; background: #b3261e; color: #fff; border-radius: 999px; font-size: 1.1rem; font-weight: 700; }
+.urgent-plus small { font-size: 0.8rem; }
+.urgent-list { margin: 8px 0 0; padding: 10px; list-style: none; text-align: center; background: rgb(179 38 30 / 15%); border-left: 4px solid #b3261e; border-radius: 8px; color: #ff8a80; overflow-wrap: anywhere; }
+.urgent-list li { padding: 4px 0; }
+.urgent-list a { color: inherit; font-weight: 700; }
+
+
+.urgent-title { margin: -4px 0 8px; text-align: center; color: #ff6b61; font-weight: 800; letter-spacing: 0.12em; font-size: 0.85rem; }
+/* Grapth */
+.charts { display: grid; gap: 14px; margin-top: 20px; max-width: 760px; padding: 16px; background: #fff; border-radius: 12px; }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.summary div { display: grid; gap: 2px; padding: 10px; background: #f4f1ea; border-radius: 8px; }
+.summary strong { font-size: 1.6rem; }
+.summary span { font-size: 0.8rem; opacity: 0.7; }
+.progress { height: 10px; background: #e6e1d6; border-radius: 999px; overflow: hidden; }
+.progress div { height: 100%; background: #1f8f5f; }
+.chart-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.chart-head h3 { margin: 0; }
+.chart-head select { min-height: 36px; padding: 4px 8px; font: inherit; }
+.charts svg { width: 100%; height: auto; }
+.charts .grid { stroke: #d9d4c7; stroke-dasharray: 3 3; }
+.charts .axis { fill: #6b6b6b; font-size: 11px; }
+.bar-created { fill: #c9a24a; }
+.bar-done { fill: #1f8f5f; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.85rem; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; }
+.dot.created { background: #c9a24a; }
+.dot.done { background: #1f8f5f; }
+
+.status-layout { display: grid; grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.status-layout .list { max-width: none; margin: 0; }
+.status-layout .charts { max-width: none; margin-top: 0; }
+
+@media (max-width: 900px) {
+  .status-layout { grid-template-columns: 1fr; }
+}
+
+.chart-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.chart-filter input { min-height: 36px; padding: 4px 8px; font: inherit; }
+.day-report h4 { margin: 0 0 8px; }
+.day-report h5 { margin: 12px 0 4px; }
+.day-report ul { margin: 0; padding-left: 18px; overflow-wrap: anywhere; }
+
+.bar-created.dim, .bar-done.dim { opacity: 0.3; }
+.period { margin: 0; font-size: 0.9rem; opacity: 0.75; }
+
+.charts svg { overflow: visible; }
+.charts .axis-date { fill: #0408ec; font-size: 7px; font-weight: 700; }
+
+
+/* ==========================================================================
+   TASKFLOW SIDEBAR
+   ========================================================================== */
+.sidebar {
+  position: sticky;
+  top: 0;
+  width: 240px;
+  height: 100dvh;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 16px 20px;
+  color: var(--tf-text);
+  overflow: hidden;
+  isolation: isolate;
+  border-right: 0;
+  background:
+    radial-gradient(120% 40% at 0% 0%, rgba(47, 182, 115, 0.28) 0%, transparent 60%),
+    radial-gradient(140% 35% at 20% 108%, rgba(47, 182, 115, 0.35) 0%, transparent 65%),
+    radial-gradient(90% 25% at 100% 92%, rgba(255, 255, 255, 0.07) 0%, transparent 70%),
+    linear-gradient(180deg, var(--tf-green-700) 0%, var(--tf-green-800) 45%, var(--tf-green-900) 100%);
+  box-shadow: 4px 0 24px rgba(4, 48, 30, 0.25);
+}
+
+/* decorative curved lines at bottom (wave feel) */
+.sidebar::before,
+.sidebar::after {
+  content: "";
+  position: absolute;
+  left: -40%;
+  width: 180%;
+  height: 220px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  z-index: -1;
+  pointer-events: none;
+}
+.sidebar::before { bottom: -150px; }
+.sidebar::after  { bottom: -175px; border-color: rgba(47, 182, 115, 0.18); }
+
+/* ---------- Brand ---------- */
+.sidebar .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 30px;
+  padding: 0 6px;
+}
+
+.sidebar .brand-logo {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--tf-green-400), var(--tf-green-500));
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.sidebar .brand-text {
+  font-family: var(--font-ui);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fff;
+  line-height: 1;
+}
+
+.sidebar .brand-text b {
+  font-weight: 600;
+  color: var(--tf-green-200);
+}
+
+/* ---------- Navigation ---------- */
+.sidebar .side-nav {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 24px;
+}
+
+.sidebar .side-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: var(--tf-text);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sidebar .side-link .icon,
+.sidebar .side-link svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  opacity: 0.92;
+}
+
+.sidebar .side-link:hover {
+  background: rgba(255, 255, 255, 0.09);
+  transform: translateX(2px);
+}
+
+.sidebar .side-link.active {
+  color: #fff;
+  font-weight: 600;
+  background: linear-gradient(90deg, var(--tf-green-500) 0%, var(--tf-green-400) 100%);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.sidebar .side-link.active .icon,
+.sidebar .side-link.active svg {
+  opacity: 1;
+}
+
+/* ---------- Profile ---------- */
+.sidebar .side-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding: 14px 6px 12px;
+  border-top: 1px solid var(--tf-line);
+}
+
+.sidebar .avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  background: var(--tf-green-500);
+}
+
+.sidebar .who {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sidebar .who strong {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar .who span {
+  font-size: 0.78rem;
+  color: var(--tf-text-soft);
+}
+
+/* ---------- Logout button ---------- */
+.sidebar .logout-btn {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.sidebar .logout-btn svg,
+.sidebar .logout-btn .icon {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.sidebar .logout-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: none;
+}
+
+.sidebar .logout-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* ---------- Footer tagline ---------- */
+.sidebar .side-footer {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--tf-text-soft);
+}
+
+.sidebar .side-footer::after {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 2px;
+  margin: 8px auto 0;
+  border-radius: 2px;
+  background: var(--tf-green-400);
+}
+
+/* ---------- Focus ---------- */
+.sidebar a:focus-visible,
+.sidebar button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(191, 230, 208, 0.55);
+}
+
+/* ---------- Mobile (<= 768px): sidebar upar ki horizontal bar ---------- */
+@media (max-width: 768px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 14px 14px 12px;
+    box-shadow: 0 4px 16px rgba(4, 48, 30, 0.25);
+  }
+
+  .sidebar::before,
+  .sidebar::after { display: none; }
+
+  .sidebar .brand { margin-bottom: 12px; }
+
+  .sidebar .side-nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    margin-bottom: 12px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .sidebar .side-nav::-webkit-scrollbar { display: none; }
+
+  .sidebar .side-link { padding: 10px 14px; }
+  .sidebar .side-link:hover { transform: none; }
+
+  .sidebar .side-profile {
+    margin-top: 0;
+    padding: 10px 4px;
+  }
+
+  .sidebar .side-footer { display: none; }
+}
