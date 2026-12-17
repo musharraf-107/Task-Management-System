@@ -5,6 +5,7 @@ export interface User {
   name: string;
   role: Role;
   departments: string[];
+  avatar?: string | null;
 }
 
 export type TaskStatus = 'new' | 'assigned' | 'inProgress' | 'submitted' | 'completed';
@@ -13,6 +14,14 @@ export interface Delegation {
   fromId: string;
   toId: string;
   at: string;
+}
+
+export interface TaskFile {
+  id?: string;
+  name: string;
+  type: string;
+  size: number;
+  url?: string;
 }
 
 export interface Task {
@@ -28,6 +37,7 @@ export interface Task {
   urgent?: boolean;
   createdAt?: string;
   completedAt?: string | null;
+  submissionFile?: TaskFile | null;
 }
 
 export interface Message {

@@ -552,3 +552,47 @@ button.room.active {
     font-size: 0.84rem;
   }
 }
+
+/* WhatsApp-style Right-Click Context Menu */
+.chat-context-menu {
+  position: fixed;
+  z-index: 9999;
+  min-width: 175px;
+  padding: 6px;
+  display: grid;
+  gap: 3px;
+  background: var(--surface, #ffffff);
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(10, 31, 26, 0.22);
+}
+
+.chat-context-menu button {
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink, #171c1a);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.chat-context-menu button:hover {
+  background: #f3eee5;
+  color: #133b2c;
+  box-shadow: none;
+}
+
+.chat-context-menu button.menu-delete {
+  color: var(--ruby, #9e2235);
+}
+
+.chat-context-menu button.menu-delete:hover {
+  background: var(--ruby-soft, #fcf0f2);
+  color: var(--ruby, #9e2235);
+}

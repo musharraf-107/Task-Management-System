@@ -6,6 +6,7 @@ import { canSee } from '../permissions';
 import { useTasks } from '../TaskContext';
 import { statuses } from '../tasks';
 import OwnerDashboard from './OwnerDashboard';
+import '../styles/Dashboard.css';
 
 export default function Dashboard() {
   const { user } = useAuth();

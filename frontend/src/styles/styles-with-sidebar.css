@@ -1,0 +1,214 @@
+/* ==========================================================================
+   ZARKAN JEWELLERY — App Shell, Sidebar & Avatar Upload
+   File: src/styles/Layout.css
+   Uses design tokens from src/index.css
+   ========================================================================== */
+
+.app {
+  display: flex;
+  min-height: 100dvh;
+}
+
+aside {
+  width: 260px;
+  flex-shrink: 0;
+  padding: 28px 20px;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(201, 164, 92, 0.14) 0%, transparent 45%),
+    linear-gradient(180deg, var(--emerald) 0%, var(--emerald-deep) 100%);
+  color: #e9e4da;
+  border-right: 1px solid var(--gold-border);
+  display: flex;
+  flex-direction: column;
+}
+
+aside h2 {
+  position: relative;
+  margin: 0 0 26px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(201, 164, 92, 0.22);
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+aside h2::after {
+  content: "◆";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  font-size: 0.65rem;
+  color: var(--gold);
+  background: var(--emerald);
+  padding-right: 6px;
+}
+
+aside p {
+  margin: 0 0 12px;
+  font-size: 0.83rem;
+  color: #a6b5ae;
+}
+
+aside button {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--gold-border);
+  color: var(--gold-bright);
+}
+
+aside button:hover:not(:disabled) {
+  background: var(--gold);
+  color: var(--emerald-deep);
+  border-color: var(--gold);
+}
+
+nav {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 28px;
+}
+
+nav a {
+  position: relative;
+  padding: 11px 14px;
+  border-radius: var(--r-sm);
+  color: #bdd0c7;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: background var(--ease), color var(--ease), transform var(--ease);
+}
+
+nav a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+nav a.active {
+  background: var(--gold-glass);
+  color: var(--gold-bright);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 32px 36px;
+}
+
+main > h1,
+main > h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--emerald-deep);
+  margin-top: 0;
+}
+
+/* ==========================================================================
+   Profile Avatar Upload (Sidebar bottom)
+   ========================================================================== */
+.avatar-upload {
+  position: relative;
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.avatar-upload.is-loading {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.avatar-upload .avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  display: block;
+}
+
+.avatar-upload .avatar-fallback {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #27b376 0%, #0d6e4a 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.avatar-badge {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0d3b2b;
+  border: 1.5px solid #ffffff;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.avatar-upload:hover .avatar-badge {
+  background: #27b376;
+  transform: scale(1.1);
+}
+
+/* ==========================================================================
+   Mobile Responsive
+   ========================================================================== */
+@media (max-width: 768px) {
+  .app {
+    flex-direction: column;
+  }
+
+  aside {
+    width: 100%;
+    padding: 14px 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--gold-border);
+  }
+
+  aside h2 {
+    margin: 0 0 10px;
+    padding-bottom: 10px;
+    font-size: 1.3rem;
+  }
+
+  nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    margin-bottom: 10px;
+    padding-bottom: 4px;
+  }
+
+  nav a:hover {
+    transform: none;
+  }
+
+  nav a.active {
+    box-shadow: inset 0 -2px 0 var(--gold);
+  }
+
+  aside p {
+    display: inline-block;
+    margin: 0 12px 0 0;
+  }
+
+  main {
+    padding: 18px 16px;
+  }
+}

@@ -18,6 +18,7 @@ interface ChatValue {
   messages: Message[];
   sendMessage: (department: string, senderId: string, text: string) => void;
   markConverted: (messageId: string) => void;
+  deleteMessage: (messageId: string) => Promise<void>;
 }
 
 const ChatContext = createContext<ChatValue | null>(null);
@@ -83,14 +84,24 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       }));
     };
 
+    const onMessageDeleted = ({ id }: { id?: string }) => {
+      if (!id) return;
+      setData((d) => ({
+        userId,
+        messages: d.messages.filter((m) => m.id !== id),
+      }));
+    };
+
     socket?.on('newMessage', onNewMessage);
     socket?.on('messageUpdated', onMessageUpdated);
+    socket?.on('messageDeleted', onMessageDeleted);
 
     return () => {
       controller.abort();
       if (socket) {
         socket.off('newMessage', onNewMessage);
         socket.off('messageUpdated', onMessageUpdated);
+        socket.off('messageDeleted', onMessageDeleted);
         releaseSocket();
       }
     };
@@ -110,11 +121,26 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     [change],
   );
 
+  const deleteMessage = useCallback<ChatValue['deleteMessage']>(
+    async (messageId) => {
+      try {
+        await request(`/${messageId}`, 'DELETE');
+        setData((d) => ({
+          userId,
+          messages: d.messages.filter((m) => m.id !== messageId),
+        }));
+      } catch (err) {
+        window.alert(err instanceof Error ? err.message : 'Message delete failed');
+      }
+    },
+    [userId],
+  );
+
   const messages = data.userId === userId ? data.messages : [];
 
   const value = useMemo(
-    () => ({ messages, sendMessage, markConverted }),
-    [messages, sendMessage, markConverted],
+    () => ({ messages, sendMessage, markConverted, deleteMessage }),
+    [messages, sendMessage, markConverted, deleteMessage],
   );
 
   return <ChatContext.Provider value={value}>{children}</ChatContext.Provider>;

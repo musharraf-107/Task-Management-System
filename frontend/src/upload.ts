@@ -1,3 +1,5 @@
+import type { TaskFile } from './types';
+
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5000';
 const API = `${BASE_URL}/api/files`;
 const PIECE = 5 * 1024 * 1024;
@@ -9,7 +11,7 @@ export async function upload(
   file: File,
   department: string,
   onProgress: (percent: number) => void
-) {
+): Promise<TaskFile> {
   const res = await fetch(API, {
     method: 'POST',
     headers: { ...auth(), 'Content-Type': 'application/json' },
@@ -17,6 +19,8 @@ export async function upload(
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.message ?? 'Upload could not start');
+
+  let signedUrl: string | undefined;
 
   for (let offset = 0; offset < file.size; offset += PIECE) {
     for (let attempt = 1; ; attempt++) {
@@ -31,7 +35,11 @@ export async function upload(
         putRes = null;
       }
 
-      if (putRes?.ok) break;
+      if (putRes?.ok) {
+        const putData = await putRes.json().catch(() => ({}));
+        if (typeof putData.url === 'string') signedUrl = putData.url;
+        break;
+      }
 
       // 4xx client/auth errors par retry karne ka fayda nahi
       if (putRes && putRes.status >= 400 && putRes.status < 500 && putRes.status !== 429) {
@@ -44,4 +52,12 @@ export async function upload(
     }
     onProgress(Math.round((Math.min(offset + PIECE, file.size) / file.size) * 100));
   }
+
+  return {
+    id: data.id as string,
+    name: file.name,
+    type: file.type,
+    size: file.size,
+    url: signedUrl,
+  };
 }

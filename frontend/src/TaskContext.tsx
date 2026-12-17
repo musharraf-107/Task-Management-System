@@ -9,7 +9,7 @@ import {
 } from 'react';
 import { useAuth } from './auth/AuthContext';
 import { acquireSocket, releaseSocket } from './socket';
-import type { Task, TaskStatus } from './types';
+import type { Task, TaskFile, TaskStatus } from './types';
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5000';
 const API = `${BASE_URL}/api/tasks`;
@@ -19,7 +19,12 @@ interface TaskValue {
   refreshTasks: () => Promise<void>;
   addTask: (task: Omit<Task, 'id' | 'history'>) => void;
   delegateTask: (taskId: string, fromId: string, toId: string) => void;
-  updateStatus: (taskId: string, status: TaskStatus, feedback?: string) => void;
+  updateStatus: (
+    taskId: string,
+    status: TaskStatus,
+    feedback?: string,
+    submissionFile?: TaskFile
+  ) => void;
 }
 
 const TaskContext = createContext<TaskValue | null>(null);
@@ -139,8 +144,12 @@ export function TaskProvider({ children }: { children: ReactNode }) {
   );
 
   const updateStatus = useCallback<TaskValue['updateStatus']>(
-    (taskId, status, feedback) => {
-      void change(`/${taskId}/status`, 'PATCH', { status, feedback });
+    (taskId, status, feedback, submissionFile) => {
+      void change(`/${taskId}/status`, 'PATCH', {
+        status,
+        feedback,
+        submissionFile,
+      });
     },
     [change]
   );

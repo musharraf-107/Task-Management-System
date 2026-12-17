@@ -11,14 +11,30 @@ import type { User } from '../types';
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5000';
 const API = `${BASE_URL}/api/auth`;
+const AVATAR_API = `${BASE_URL}/api/users/me/avatar`;
 
 interface AuthValue {
   user: User | null;
   loginWithGoogle: (credential: string) => Promise<void>;
   logout: () => void;
+  updateAvatar: (avatar: string | null) => void;
 }
 
 const AuthContext = createContext<AuthValue | null>(null);
+
+async function fetchMyAvatar(token: string, signal?: AbortSignal): Promise<string | null> {
+  try {
+    const res = await fetch(AVATAR_API, {
+      headers: { Authorization: `Bearer ${token}` },
+      signal,
+    });
+    if (!res.ok) return null;
+    const data = await res.json().catch(() => ({}));
+    return typeof data.avatar === 'string' ? data.avatar : null;
+  } catch {
+    return null;
+  }
+}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -36,7 +52,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })
       .then(async (res) => {
         if (res.status === 401) localStorage.removeItem('token');
-        if (res.ok) setUser((await res.json()).user);
+        if (res.ok) {
+          const data = await res.json();
+          const avatar = await fetchMyAvatar(token, controller.signal);
+          if (!controller.signal.aborted) {
+            setUser({ ...data.user, avatar: avatar ?? data.user?.avatar ?? null });
+          }
+        }
       })
       .catch(() => {})
       .finally(() => {
@@ -59,7 +81,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!res.ok) throw new Error(data.message ?? 'Login failed');
 
     localStorage.setItem('token', data.token);
-    setUser(data.user);
+    const avatar = await fetchMyAvatar(data.token);
+    setUser({ ...data.user, avatar: avatar ?? data.user?.avatar ?? null });
   }, []);
 
   const logout = useCallback(() => {
@@ -67,9 +90,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   }, []);
 
+  const updateAvatar = useCallback((avatar: string | null) => {
+    setUser((prev) => (prev ? { ...prev, avatar } : prev));
+  }, []);
+
   const value = useMemo(
-    () => ({ user, loginWithGoogle, logout }),
-    [user, loginWithGoogle, logout]
+    () => ({ user, loginWithGoogle, logout, updateAvatar }),
+    [user, loginWithGoogle, logout, updateAvatar]
   );
 
   if (loading) return <p>Loading...</p>;
