@@ -1,6 +1,6 @@
 import type { Role, Task, User } from './types';
 
-export const canCreateTask = (role: Role) => role === 'director' || role === 'manager';
+export const canCreateTask = (role: Role) => role === 'director' || role === 'manager' || role === 'teamLeader';
 
 export function canSee(user: User, task: Task) {
   if (user.role === 'director') return true;
@@ -13,7 +13,7 @@ export function canSee(user: User, task: Task) {
 export const menu: { path: string; label: string; roles?: Role[] }[] = [
   { path: '/', label: 'Dashboard' },
   { path: '/tasks', label: 'Tasks' },
-  { path: '/create', label: 'Create Task', roles: ['director', 'manager'] },
+  { path: '/create', label: 'Create Task', roles: ['director', 'manager', 'teamLeader'] },
   { path: '/chat', label: 'Chat' },
   { path: '/organization', label: 'Organization', roles: ['director'] },
 ];
