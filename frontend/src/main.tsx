@@ -5,7 +5,7 @@ import App from './App';
 import { AuthProvider } from './auth/AuthContext';
 import { TaskProvider } from './TaskContext';
 import './index.css';
-import './styles-with-sidebar.css';
+import "./styles/styles-with-sidebar.css";
 import { ChatProvider } from './ChatContext';
 import UsersGate from './UsersGate';
 
