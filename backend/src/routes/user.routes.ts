@@ -10,6 +10,8 @@ import pool from '../config/database.js';
 import { requireAuth } from '../middleware/auth.middleware.js';
 
 const allDepartments = ['Marketing', 'Creative', 'Warehouse', 'Logistics', 'Technical', 'Support'];
+const AVATAR_RE = /^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/;
+const MAX_AVATAR_LEN = 700_000; // ~500 KB max
 
 const asyncHandler =
   (fn: (req: Request, res: Response, next: NextFunction) => Promise<unknown>): RequestHandler =>
@@ -41,12 +43,45 @@ async function isDirector(id: unknown) {
 const router = Router();
 router.use(requireAuth);
 
+// Current user ki saved profile photo fetch karne ke liye
+router.get(
+  '/me/avatar',
+  asyncHandler(async (_req, res) => {
+    const [rows] = await pool.query<RowDataPacket[]>('SELECT avatar FROM users WHERE id = ?', [
+      String(res.locals.userId),
+    ]);
+    res.json({ avatar: rows[0]?.avatar ?? null });
+  }),
+);
+
+// Current user (Executive / TL / Manager / Director) apni profile photo upload/update kare
+router.patch(
+  '/me/avatar',
+  asyncHandler(async (req, res) => {
+    const { avatar } = req.body ?? {};
+
+    if (avatar !== null) {
+      if (typeof avatar !== 'string' || !AVATAR_RE.test(avatar) || avatar.length > MAX_AVATAR_LEN) {
+        res.status(400).json({ message: 'Valid image file select karo (JPG, PNG, WEBP, GIF)' });
+        return;
+      }
+    }
+
+    await pool.query('UPDATE users SET avatar = ? WHERE id = ?', [
+      avatar,
+      String(res.locals.userId),
+    ]);
+
+    res.json({ ok: true, avatar: avatar ?? null });
+  }),
+);
+
 router.get(
   '/',
   asyncHandler(async (_req, res) => {
     const director = await isDirector(res.locals.userId);
     const [rows] = await pool.query<RowDataPacket[]>(
-      'SELECT id, name, role, departments, email FROM users ORDER BY name',
+      'SELECT id, name, role, departments, email, avatar FROM users ORDER BY name',
     );
 
     res.json({
@@ -56,6 +91,7 @@ router.get(
         role: u.role,
         departments: parseDepartments(u.departments),
         email: director ? u.email : undefined,
+        avatar: u.avatar ?? null,
       })),
     });
   }),

@@ -179,4 +179,38 @@ router.patch(
   }),
 );
 
+// Message delete (sender ya director)
+router.delete(
+  '/:id',
+  asyncHandler(async (req, res) => {
+    const user = await findUser(res.locals.userId);
+    if (!user) {
+      res.status(401).json({ message: 'User not found' });
+      return;
+    }
+
+    const messageId = String(req.params.id);
+    const [rows] = await pool.query<RowDataPacket[]>(
+      'SELECT id, department, sender_id FROM messages WHERE id = ?',
+      [messageId],
+    );
+    const msg = rows[0];
+    if (!msg) {
+      res.status(404).json({ message: 'Message not found' });
+      return;
+    }
+
+    const canDelete = msg.sender_id === user.id || user.role === 'director';
+    if (!canDelete) {
+      res.status(403).json({ message: 'Aap sirf apna message delete kar sakte hain' });
+      return;
+    }
+
+    await pool.query('DELETE FROM messages WHERE id = ?', [messageId]);
+
+    emitToDepartment(msg.department, 'messageDeleted', { id: messageId });
+    res.json({ ok: true, id: messageId });
+  }),
+);
+
 export default router;

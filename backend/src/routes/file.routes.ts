@@ -315,7 +315,7 @@ router.put(
       }
     }
 
-    res.json({ done });
+    res.json({ done, url: done ? fileUrl(id) : undefined });
   }),
 );
 

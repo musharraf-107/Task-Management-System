@@ -9,6 +9,7 @@ import {
 import type { ResultSetHeader, RowDataPacket } from 'mysql2';
 import pool from '../config/database.js';
 import { requireAuth } from '../middleware/auth.middleware.js';
+import { fileUrl } from './file.routes.js';
 import { emitTaskUpdate } from './socket.js';
 
 type Role = 'director' | 'manager' | 'teamLeader' | 'executive';
@@ -26,6 +27,14 @@ interface HistoryEntry {
   at: string;
 }
 
+interface TaskFile {
+  id?: string;
+  name: string;
+  type: string;
+  size: number;
+  url?: string;
+}
+
 const allDepartments = ['Marketing', 'Creative', 'Warehouse', 'Logistics', 'Technical', 'Support'];
 const below: Record<Role, Role[]> = {
   director: ['manager', 'teamLeader', 'executive'],
@@ -37,7 +46,7 @@ const below: Record<Role, Role[]> = {
 const TASK_SELECT = `
   id, title, department, status, created_by, assignee_id,
   DATE_FORMAT(due_date, '%Y-%m-%d') AS due,
-  feedback, urgent, created_at, completed_at
+  feedback, urgent, created_at, completed_at, submission_file
 `;
 
 const asyncHandler =
@@ -45,6 +54,31 @@ const asyncHandler =
   (req, res, next) => {
     Promise.resolve(fn(req, res, next)).catch(next);
   };
+
+function parseSubmissionFile(raw: unknown): TaskFile | null {
+  if (!raw) return null;
+  let obj: unknown = raw;
+  if (typeof raw === 'string') {
+    try {
+      obj = JSON.parse(raw);
+    } catch {
+      return null;
+    }
+  }
+  if (!obj || typeof obj !== 'object') return null;
+  const f = obj as Record<string, unknown>;
+  if (typeof f.name !== 'string' || !f.name.trim()) return null;
+
+  const id = typeof f.id === 'string' ? f.id : undefined;
+
+  return {
+    id,
+    name: f.name.trim().slice(0, 255),
+    type: typeof f.type === 'string' ? f.type : '',
+    size: typeof f.size === 'number' && Number.isFinite(f.size) ? f.size : 0,
+    url: id ? fileUrl(id) : typeof f.url === 'string' ? f.url : undefined,
+  };
+}
 
 function formatTask(t: RowDataPacket, history: HistoryEntry[]) {
   return {
@@ -59,6 +93,7 @@ function formatTask(t: RowDataPacket, history: HistoryEntry[]) {
     urgent: Boolean(t.urgent),
     createdAt: t.created_at,
     completedAt: t.completed_at,
+    submissionFile: parseSubmissionFile(t.submission_file),
     history,
   };
 }
@@ -333,10 +368,35 @@ router.patch(
       (isCreator && move === 'submitted>inProgress' && feedback !== '');
     if (!allowed) return fail(res, 403, 'This action is not allowed');
 
+    let submissionFile: TaskFile | null = null;
+    if (move === 'inProgress>submitted') {
+      submissionFile = parseSubmissionFile(req.body?.submissionFile);
+      if (!submissionFile) {
+        return fail(res, 400, 'Please upload your work file before submitting');
+      }
+    }
+
     const [result] = await pool.query<ResultSetHeader>(
-      `UPDATE tasks SET status = ?, feedback = ?, completed_at = IF(? = 'completed', NOW(), NULL)
+      `UPDATE tasks
+       SET status = ?,
+           feedback = ?,
+           submission_file = CASE
+             WHEN ? = 'inProgress>submitted' THEN ?
+             WHEN ? = 'submitted>inProgress' THEN NULL
+             ELSE submission_file
+           END,
+           completed_at = IF(? = 'completed', NOW(), NULL)
        WHERE id = ? AND status = ?`,
-      [status, move === 'submitted>inProgress' ? feedback : null, status, task.id, task.status],
+      [
+        status,
+        move === 'submitted>inProgress' ? feedback : null,
+        move,
+        submissionFile ? JSON.stringify(submissionFile) : null,
+        move,
+        status,
+        task.id,
+        task.status,
+      ],
     );
     if (!result.affectedRows) return fail(res, 409, 'Task changed, please try again');
 
