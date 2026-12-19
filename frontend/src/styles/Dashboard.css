@@ -1,62 +1,120 @@
-/* ==========================================================================
-   ZARKAN JEWELLERY — Executive / Manager / Team Leader Dashboard
-   File: src/styles/Dashboard.css (Single-Screen / No-Scroll Desktop Layout)
-   ========================================================================== */
+/* =========================================================
+   TASKFLOW — Employee Dashboard (Image 1 Exact Match)
+   Forest Green | Pastel KPI Tiles | Soft Mint Canvas
+   ========================================================= */
 
-/* Tighten headings slightly so everything fits in one viewport */
-main > h1 {
-  font-size: 1.55rem;
-  margin: 0 0 12px;
-  line-height: 1.2;
+:root {
+  --tf-green: #075b40;
+  --tf-dark: #073324;
+  --tf-deep: #043223;
+  --tf-mint: #e5f4eb;
+  --tf-cream: #f6f8f3;
+  --tf-white: #ffffff;
+  --tf-text: #142f24;
+  --tf-muted: #5d7066;
+  --tf-border: #e3ece5;
+  --tf-shadow: 0 8px 24px rgba(5, 55, 38, 0.055);
 }
 
-main > h2 {
-  font-size: 1.15rem;
-  margin: 0 0 10px;
-  line-height: 1.2;
+/* Header (scoped to employee dashboard so subtitle/hidden h2 don't leak to other routes) */
+
+.app > main:has(.status-layout) > h1 {
+  font-family: var(--font-ui);
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.9px;
+  color: var(--tf-dark);
+  margin: 0 0 20px;
+  line-height: 1.18;
 }
 
-/* ==========================================================================
-   Stats Row (4 Cards — Compact Single-Line feel)
-   ========================================================================== */
+.app > main:has(.status-layout) > h1::after {
+  content: "Here's what's happening with your tasks today.";
+  display: block;
+  margin-top: 4px;
+  color: #5b6e64;
+  font-size: 13.5px;
+  font-weight: 450;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+/* Image 1 removes the standalone "Status" heading; kept accessible for screen readers */
+.app > main:has(.status-layout) > h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   4 TOP STAT CARDS (Horizontal Icon | Number + Label | Arrow)
+   ========================================================= */
+
 .stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 16px;
+  margin-bottom: 18px;
 }
 
 .stat {
   position: relative;
+  min-width: 0;
+  min-height: 88px;
+  padding: 15px 46px 15px 68px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 12px 16px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  box-shadow: var(--shadow-card);
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-muted);
-  overflow: hidden;
-  transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
-}
-
-.stat::after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 3.5px;
-  background: linear-gradient(180deg, var(--gold) 0%, var(--emerald) 100%);
+  justify-content: center;
+  gap: 3px;
+  border-radius: 16px;
+  box-shadow: var(--tf-shadow);
+  font-family: var(--font-ui);
+  text-transform: none;
+  letter-spacing: 0;
+  overflow: visible;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .stat:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-lift);
-  border-color: var(--gold-border);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(5, 55, 38, 0.09);
+}
+
+/* Left icon container */
+.stat::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  pointer-events: none;
+}
+
+/* Right circular arrow icon */
+.stat::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 13px 13px;
+  pointer-events: none;
 }
 
 .stat-top {
@@ -67,125 +125,236 @@ main > h2 {
 }
 
 .stat strong {
-  font-family: var(--font-display);
-  font-size: 1.85rem;
-  font-weight: 700;
+  font-family: var(--font-ui);
+  font-size: clamp(24px, 2.2vw, 31px);
+  font-weight: 800;
   line-height: 1.05;
-  color: var(--emerald-deep);
+  color: var(--tf-dark);
   font-variant-numeric: tabular-nums;
 }
 
-/* Urgent Card Highlight */
+.stat span {
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.25;
+  color: #365045;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Card 1: Total Tasks (Deep Forest Emerald) */
+.stat:nth-child(1) {
+  background:
+    radial-gradient(ellipse at 95% 20%, rgba(45, 165, 112, 0.25), transparent 55%),
+    linear-gradient(135deg, #064e36 0%, #053827 100%);
+  border: 1px solid #064933;
+}
+
+.stat:nth-child(1) strong {
+  color: #ffffff;
+}
+
+.stat:nth-child(1) span {
+  color: rgba(226, 246, 234, 0.9);
+}
+
+.stat:nth-child(1)::before {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect x='7' y='9' width='26' height='26' rx='5' fill='%2389e3ad'/><rect x='14' y='5' width='12' height='7' rx='2.5' fill='%23bcefd0'/><path d='M14 23l4.2 4.2L26.5 18.5' fill='none' stroke='%23053827' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+
+.stat:nth-child(1)::after {
+  background-color: rgba(255, 255, 255, 0.14);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14'/><path d='m13 6 6 6-6 6'/></svg>");
+}
+
+/* Card 2: My Tasks (Soft Mint Pastel) */
+.stat:nth-child(2) {
+  background: linear-gradient(135deg, #ecf8f1 0%, #e1f3e9 100%);
+  border: 1px solid #d4ebde;
+}
+
+.stat:nth-child(2)::before {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect x='9' y='5' width='22' height='3.5' rx='1.75' fill='%230c6c4a'/><rect x='9' y='31.5' width='22' height='3.5' rx='1.75' fill='%230c6c4a'/><path d='M12 8.5c0 6 4 9.5 8 11.5-4 2-8 5.5-8 11.5h16c0-6-4-9.5-8-11.5 4-2 8-5.5 8-11.5z' fill='%23e8faf0' stroke='%23107d56' stroke-width='2.4' stroke-linejoin='round'/><path d='M14.5 29.5c1.5-3.2 3.5-4.7 5.5-5.5 2 .8 4 2.3 5.5 5.5z' fill='%2328a875'/><path d='M15 12h10l-5 5.5z' fill='%2363cf9e'/></svg>");
+}
+
+.stat:nth-child(2)::after {
+  background-color: #d4ece0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315754e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14'/><path d='m13 6 6 6-6 6'/></svg>");
+}
+
+/* Card 3: Approval Pending (Soft Warm Cream / Amber Pastel) */
+.stat:nth-child(3) {
+  background: linear-gradient(135deg, #fef4e2 0%, #fcf0d8 100%);
+  border: 1px solid #f4e2bc;
+}
+
+.stat:nth-child(3)::before {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><circle cx='20' cy='20' r='15' fill='%23f5b43c'/><circle cx='20' cy='20' r='11.5' fill='%23ffe199'/><path d='M20 12.5v7.8l5 3.2' fill='none' stroke='%23b56c0c' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+
+.stat:nth-child(3)::after {
+  background-color: #f8e6c2;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c47f17' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14'/><path d='m13 6 6 6-6 6'/></svg>");
+}
+
+/* Card 4: Overdue (Soft Pale Sage Green) */
+.stat:nth-child(4) {
+  background: linear-gradient(135deg, #e8f6ed 0%, #ddf1e5 100%);
+  border: 1px solid #d0e9da;
+}
+
+.stat:nth-child(4)::before {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect x='6' y='9' width='28' height='25' rx='5' fill='%230d6e49'/><rect x='12' y='5' width='3.2' height='7' rx='1.6' fill='%230a5236'/><rect x='24.8' y='5' width='3.2' height='7' rx='1.6' fill='%230a5236'/><rect x='9.5' y='16' width='21' height='14.5' rx='2' fill='%23e8f7ee'/><rect x='12' y='18.5' width='4' height='4' rx='0.8' fill='%230d6e49'/><rect x='18' y='18.5' width='4' height='4' rx='0.8' fill='%230d6e49'/><rect x='24' y='18.5' width='4' height='4' rx='0.8' fill='%230d6e49'/><rect x='12' y='24.5' width='4' height='4' rx='0.8' fill='%230d6e49'/><rect x='18' y='24.5' width='4' height='4' rx='0.8' fill='%230d6e49'/></svg>");
+}
+
+.stat:nth-child(4)::after {
+  background-color: #cfe8da;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315754e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14'/><path d='m13 6 6 6-6 6'/></svg>");
+}
+
+/* Urgent state override for My Tasks */
+
 .stat.has-urgent {
-  border-color: var(--ruby-line);
-  background: linear-gradient(180deg, var(--surface) 0%, var(--ruby-soft) 100%);
+  background: linear-gradient(135deg, #fff3ef 0%, #ffeae4 100%);
+  border-color: #f4cfc7;
+  padding-right: 16px;
 }
 
 .stat.has-urgent::after {
-  background: linear-gradient(180deg, var(--ruby) 0%, #6f1523 100%);
+  display: none;
 }
 
 .urgent-title {
   display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 4px;
+  width: fit-content;
   padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--ruby);
-  color: #fff;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  border-radius: 30px;
+  background: #ffdfd8;
+  color: #b52f28;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
 }
 
 .urgent-plus {
-  min-height: 26px;
-  padding: 2px 10px;
-  background: var(--ruby);
-  color: #fff;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  font-size: 0.85rem;
+  min-height: 28px;
+  padding: 3px 9px;
+  border: none;
+  border-radius: 30px;
+  background: #ffd9d2;
+  color: #b52f28;
+  font-family: inherit;
+  font-size: 14px;
   font-weight: 700;
-  line-height: 1;
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  cursor: pointer;
 }
 
 .urgent-plus:hover:not(:disabled) {
-  background: #7c1928;
+  background: #ffc5ba;
 }
 
 .urgent-plus small {
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 11px;
 }
 
 .urgent-list {
-  margin: 6px 0 0;
-  padding: 8px 10px;
-  max-height: 110px;
-  overflow-y: auto;
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 14px;
   list-style: none;
   display: grid;
-  gap: 4px;
+  gap: 9px;
+  max-height: 190px;
+  overflow-y: auto;
   background: #ffffff;
-  border: 1px solid var(--ruby-line);
-  border-left: 3px solid var(--ruby);
-  border-radius: var(--r-sm);
-  color: var(--ruby);
-  font-size: 0.76rem;
-  font-weight: 600;
-  text-transform: none;
-  letter-spacing: 0;
+  border: 1px solid #f0d1cb;
+  border-radius: 13px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  color: #a92f29;
+  font-size: 12px;
   overflow-wrap: anywhere;
 }
 
-.urgent-list li {
-  padding: 1px 0;
-}
-
-.urgent-list li small {
-  color: var(--ink-muted);
-  font-weight: 500;
+.urgent-list small {
+  color: var(--tf-muted);
 }
 
 .urgent-list a {
-  display: inline-block;
-  margin-top: 2px;
-  color: var(--emerald-deep);
+  color: var(--tf-green);
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 2px;
 }
 
-/* ==========================================================================
-   Status Layout (Fit Remaining Viewport Height)
-   ========================================================================== */
+/* =========================================================
+   STATUS + CHART LAYOUT
+   ========================================================= */
+
 .status-layout {
   display: grid;
-  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: minmax(235px, 24%) minmax(0, 1fr);
+  gap: 18px;
   align-items: stretch;
-  height: calc(100dvh - 205px);
-  min-height: 360px;
+  min-height: 410px;
 }
 
-/* Status Ledger List */
+/* =========================================================
+   TASK STATUS CARD (Left Column)
+   ========================================================= */
+
 .list {
   margin: 0;
   padding: 0;
   list-style: none;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  box-shadow: var(--shadow-card);
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
+  background: #ffffff;
+  border: 1px solid var(--tf-border);
+  border-radius: 16px;
+  box-shadow: var(--tf-shadow);
+  overflow: hidden;
+}
+
+/* Header with mini bar-chart icon (left) and "View All ->" (right) */
+.list::before {
+  content: "Task Status";
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 48px;
+  padding: 0 88px 0 42px;
+  background-color: #064732;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23b6f0cd'><rect x='3' y='11' width='4' height='9' rx='1'/><rect x='10' y='5' width='4' height='15' rx='1'/><rect x='17' y='9' width='4' height='11' rx='1'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 20'><text x='0' y='14' fill='%23e5f7ec' font-family='system-ui,sans-serif' font-size='12' font-weight='600'>View All &#x2192;</text></svg>"),
+    linear-gradient(110deg, #074f38 0%, #043625 100%);
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-size: 18px 18px, 64px 18px, 100% 100%;
+  background-position: 16px center, right 16px center, center;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+}
+
+/* Bottom clipboard + clock vector illustration */
+.list::after {
+  content: "";
+  display: block;
+  flex: 1 1 0;
+  min-height: 0;
+  width: calc(100% - 16px);
+  margin: 12px 8px 12px;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: contain;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='22 10 172 130'><ellipse cx='108' cy='128' rx='78' ry='7' fill='%23dff0e5'/><circle cx='62' cy='72' r='36' fill='%23ebf6ef'/><circle cx='158' cy='46' r='22' fill='%23e6f4ea'/><path d='M42 108c-6-16 0-30 9-36 3 15 1 28-9 36z' fill='%23b6e2c4'/><path d='M52 114c-11-10-12-22-7-30 8 10 11 20 7 30z' fill='%2388d1a2'/><g transform='translate(58,18) rotate(-8 45 50)'><rect x='4' y='12' width='74' height='88' rx='8' fill='%23ffffff' stroke='%230c6b47' stroke-width='3'/><rect x='24' y='4' width='34' height='14' rx='4' fill='%230c6b47'/><rect x='33' y='0' width='16' height='7' rx='3.5' fill='%233eb57d'/><rect x='15' y='30' width='14' height='14' rx='3' fill='%23e3f5ea' stroke='%23299e6b' stroke-width='2'/><path d='M18.5 37l2.5 2.5 5-5' fill='none' stroke='%230b6e45' stroke-width='2.2' stroke-linecap='round'/><rect x='36' y='34' width='30' height='5' rx='2.5' fill='%23cbe2d3'/><rect x='15' y='52' width='14' height='14' rx='3' fill='%23e3f5ea' stroke='%23299e6b' stroke-width='2'/><path d='M18.5 59l2.5 2.5 5-5' fill='none' stroke='%230b6e45' stroke-width='2.2' stroke-linecap='round'/><rect x='36' y='56' width='26' height='5' rx='2.5' fill='%23cbe2d3'/><rect x='15' y='74' width='14' height='14' rx='3' fill='%23e3f5ea' stroke='%23299e6b' stroke-width='2'/><path d='M18.5 81l2.5 2.5 5-5' fill='none' stroke='%230b6e45' stroke-width='2.2' stroke-linecap='round'/><rect x='36' y='78' width='22' height='5' rx='2.5' fill='%23cbe2d3'/></g><circle cx='144' cy='96' r='28' fill='%23064832'/><circle cx='144' cy='96' r='22.5' fill='%23ffffff'/><path d='M144 82v14l9 6' fill='none' stroke='%23064832' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/><circle cx='144' cy='96' r='2.8' fill='%2329a570'/><path d='M174 78c4-6 11-9 16-8-1 7-7 12-16 8z' fill='%239cdab2'/></svg>");
 }
 
 .list li {
@@ -193,93 +362,123 @@ main > h2 {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--surface-warm);
-  font-size: 0.85rem;
-  color: var(--ink-soft);
-  transition: background var(--ease);
+  padding: 11px 16px;
+  border-bottom: 1px solid #eef2ef;
+  color: #1c352a;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background 0.18s ease;
 }
 
 .list li:last-child {
-  border-bottom: 0;
+  border-bottom: none;
 }
 
 .list li:hover {
-  background: var(--surface-hover);
+  background: #f4f9f5;
 }
 
+.list li span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Status dots & completed checkmark */
+.list li span::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #2998a3;
+}
+
+.list li:nth-child(1) span::before {
+  background: #2b9aa5;
+}
+
+.list li:nth-child(2) span::before {
+  background: #3b82d6;
+}
+
+.list li:nth-child(3) span::before {
+  background: #f2b33d;
+}
+
+.list li:nth-child(4) span::before {
+  background: #8458d6;
+}
+
+.list li:nth-child(5) span::before {
+  width: 14px;
+  height: 14px;
+  margin-left: -2px;
+  margin-right: -2px;
+  background-color: #0b7349;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 9px 9px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'><path d='M20 6 9 17l-5-5'/></svg>");
+}
+
+/* Count badges matching each status color */
 .list li strong {
   min-width: 28px;
-  padding: 2px 8px;
+  height: 26px;
+  padding: 0 9px;
+  display: inline-grid;
+  place-items: center;
   border-radius: 999px;
-  background: var(--emerald-tint);
-  color: var(--emerald-deep);
-  font-size: 0.8rem;
+  background: #e9f2f0;
+  color: #2c443c;
+  font-size: 12.5px;
   font-weight: 700;
-  text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
-/* ==========================================================================
-   StatusCharts Component (Compact — Zero Outer Scroll)
-   ========================================================================== */
+.list li:nth-child(1) strong {
+  background: #e8f1f0;
+  color: #263f38;
+}
+
+.list li:nth-child(2) strong {
+  background: #dfecfb;
+  color: #1c4f8a;
+}
+
+.list li:nth-child(3) strong {
+  background: #fdf1d6;
+  color: #8f5b0d;
+}
+
+.list li:nth-child(4) strong {
+  background: #efe7fb;
+  color: #56309c;
+}
+
+.list li:nth-child(5) strong {
+  background: #dff3e7;
+  color: #0a6640;
+}
+
+/* =========================================================
+   ANALYTICS CHART CARD (Right Column)
+   ========================================================= */
+
 .charts {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin: 0;
-  padding: 14px 16px;
+  gap: 12px;
+  min-width: 0;
   min-height: 0;
+  margin: 0;
+  padding: 18px 20px 16px;
+  background: #ffffff;
+  border: 1px solid var(--tf-border);
+  border-radius: 16px;
+  box-shadow: var(--tf-shadow);
   overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  box-shadow: var(--shadow-card);
-}
-
-.summary {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.summary div {
-  display: grid;
-  gap: 1px;
-  padding: 8px 10px;
-  background: var(--canvas);
-  border: 1px solid var(--surface-warm);
-  border-radius: var(--r-sm);
-}
-
-.summary strong {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  color: var(--emerald-deep);
-  line-height: 1.05;
-  font-variant-numeric: tabular-nums;
-}
-
-.summary span {
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--ink-muted);
-}
-
-.progress {
-  height: 7px;
-  flex-shrink: 0;
-  background: var(--surface-warm);
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.progress div {
-  height: 100%;
-  background: linear-gradient(90deg, var(--emerald) 0%, var(--jade) 100%);
-  border-radius: 999px;
-  transition: width 0.35s ease;
 }
 
 .chart-head {
@@ -287,173 +486,730 @@ main > h2 {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  flex-shrink: 0;
+  gap: 10px;
 }
 
 .chart-head h3 {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  color: var(--emerald-deep);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tf-dark);
+  font-family: var(--font-ui);
+  font-size: 18.5px;
+  font-weight: 800;
+  letter-spacing: -0.35px;
 }
 
-.chart-head select,
-.chart-filter input {
-  min-height: 32px;
-  padding: 4px 8px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-sm);
-  background: var(--canvas);
-  color: var(--ink);
-  font: inherit;
-  font-size: 0.8rem;
-}
-
-.chart-head select:focus,
-.chart-filter input:focus {
-  background: var(--surface);
-  border-color: var(--gold);
-  outline: none;
-  box-shadow: var(--ring);
+.chart-head h3::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23084a34' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='22 7 13.5 15.5 8.5 10.5 2 17'/><polyline points='16 7 22 7 22 13'/></svg>");
 }
 
 .chart-filter {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
+  align-items: center;
+}
+
+.chart-head select {
+  min-height: 36px;
+  padding: 6px 30px 6px 34px;
+  border: 1px solid #dce5de;
+  border-radius: 10px;
+  background-color: #f9fbf9;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2330483d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2'/><line x1='16' y1='2' x2='16' y2='6'/><line x1='8' y1='2' x2='8' y2='6'/><line x1='3' y1='10' x2='21' y2='10'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2330483d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat, no-repeat;
+  background-size: 14px 14px, 13px 13px;
+  background-position: 11px center, right 10px center;
+  appearance: none;
+  -webkit-appearance: none;
+  color: #1f392d;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.chart-filter input {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #dce5de;
+  border-radius: 10px;
+  background: #f9fbf9;
+  color: #1f392d;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  max-width: 100%;
+}
+
+.chart-head select:focus,
+.chart-filter input:focus {
+  outline: none;
+  border-color: #27996a;
+  box-shadow: 0 0 0 3px rgba(39, 153, 106, 0.14);
+}
+
+.period {
+  margin: -8px 0 0;
+  color: #6b7d73;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Summary KPI boxes with circular icons */
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
   flex-shrink: 0;
 }
 
-/* SVG scales to fit inside the remaining box without pushing the page down */
+.summary div {
+  position: relative;
+  min-width: 0;
+  min-height: 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 12px 10px 48px;
+  border: 1px solid #dceee2;
+  border-radius: 12px;
+  background: #edf8f1;
+}
+
+.summary div::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* Box 1: Pending */
+.summary div:nth-child(1) {
+  background: #edf8f1;
+  border-color: #d7ecde;
+}
+
+.summary div:nth-child(1)::before {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'><circle cx='14' cy='14' r='13' fill='%230c7c52'/><rect x='9.5' y='9' width='3' height='10' rx='1.2' fill='%23ffffff'/><rect x='15.5' y='9' width='3' height='10' rx='1.2' fill='%23ffffff'/></svg>");
+}
+
+/* Box 2: Waiting approval */
+.summary div:nth-child(2) {
+  background: #e9f7f6;
+  border-color: #d1ebea;
+}
+
+.summary div:nth-child(2)::before {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'><circle cx='14' cy='14' r='13' fill='%23169a94'/><path d='M14 8v6.2l4.2 2.5' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+
+/* Box 3: Approved / Completed */
+.summary div:nth-child(3) {
+  background: #f2ecfa;
+  border-color: #e4d8f5;
+}
+
+.summary div:nth-child(3)::before {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'><circle cx='14' cy='14' r='13' fill='%237e57c2'/><path d='M9 14.5l3.5 3.5L19.5 10.5' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+
+/* Box 4: Completion */
+.summary div:nth-child(4) {
+  background: #ecf7f0;
+  border-color: #d6ebdd;
+}
+
+.summary div:nth-child(4)::before {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'><rect x='3' y='15' width='5.2' height='10' rx='1.5' fill='%230c7850'/><rect x='11.4' y='9' width='5.2' height='16' rx='1.5' fill='%230c7850'/><rect x='19.8' y='4' width='5.2' height='21' rx='1.5' fill='%230c7850'/></svg>");
+}
+
+.summary strong {
+  color: var(--tf-dark);
+  font-family: var(--font-ui);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary span {
+  color: #4f6358;
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* Completion progress bar */
+
+.progress {
+  height: 8px;
+  flex-shrink: 0;
+  background: #e7eeea;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress div {
+  height: 100%;
+  background: linear-gradient(90deg, #064c34 0%, #0d704d 100%);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+/* SVG bar chart */
+
 .charts svg {
+  display: block;
   width: 100%;
-  flex: 1;
-  min-height: 160px;
-  max-height: 250px;
+  height: auto;
+  flex: 1 1 170px;
+  min-height: 140px;
   overflow: visible;
 }
 
 .charts .grid {
-  stroke: var(--line);
-  stroke-dasharray: 3 3;
+  stroke: #edf1ee;
+  stroke-width: 1;
+  stroke-dasharray: none;
 }
 
 .charts .axis {
-  fill: var(--ink-muted);
-  font-size: 10px;
+  fill: #4f6258;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .charts .axis-date {
-  fill: var(--emerald-deep);
-  font-size: 9px;
+  fill: #2d4237;
+  font-size: 10px;
   font-weight: 600;
 }
 
 .bar-created {
-  fill: var(--gold);
-  transition: opacity var(--ease);
+  fill: #0c5c3e;
+  transition: opacity 0.2s ease;
 }
 
 .bar-done {
-  fill: var(--jade);
-  transition: opacity var(--ease);
+  fill: #a6d97e;
+  transition: opacity 0.2s ease;
 }
 
 .bar-created.dim,
 .bar-done.dim {
-  opacity: 0.28;
+  opacity: 0.25;
 }
+
+/* Chart legend */
 
 .legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 18px;
   flex-shrink: 0;
-  font-size: 0.78rem;
-  color: var(--ink-soft);
+  color: #2b4036;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .dot {
   display: inline-block;
-  width: 9px;
-  height: 9px;
-  border-radius: 3px;
-  margin-right: 5px;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
   vertical-align: middle;
 }
 
 .dot.created {
-  background: var(--gold);
+  background: #0c5c3e;
 }
 
 .dot.done {
-  background: var(--jade);
+  background: #a6d97e;
 }
 
-.period {
-  margin: 0;
-  flex-shrink: 0;
-  font-size: 0.78rem;
-  color: var(--ink-muted);
-}
+/* Optional day report panel */
 
-/* Day report scrolls cleanly inside the card only if long */
 .day-report {
-  padding-top: 8px;
-  border-top: 1px solid var(--surface-warm);
-  max-height: 120px;
+  padding-top: 10px;
+  border-top: 1px solid var(--tf-border);
+  max-height: 110px;
   overflow-y: auto;
   flex-shrink: 0;
 }
 
-.day-report h4 {
-  margin: 0 0 4px;
-  font-size: 0.86rem;
-  color: var(--emerald-deep);
+.day-report h4,
+.day-report h5 {
+  margin: 6px 0;
+  color: var(--tf-dark);
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .day-report h5 {
-  margin: 8px 0 2px;
-  color: var(--gold-deep);
-  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 
 .day-report ul {
-  margin: 0;
-  padding-left: 16px;
-  font-size: 0.8rem;
-  color: var(--ink-soft);
+  padding-left: 18px;
+  color: #596a60;
+  font-size: 12px;
   overflow-wrap: anywhere;
 }
 
-/* ==========================================================================
-   Responsive Breakpoints (Mobile / Tablet safely scrollable)
-   ========================================================================== */
+/* =========================================================
+   DESKTOP SINGLE-VIEWPORT LAYOUT (>= 961px)
+   ========================================================= */
+
+@media (min-width: 961px) {
+  .app > main:has(.status-layout) {
+    height: 100dvh;
+    padding: 22px 24px 20px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .app > main:has(.status-layout) > h1,
+  .stats {
+    flex-shrink: 0;
+  }
+
+  .status-layout {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+  }
+
+  .list,
+  .charts {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .charts svg {
+    flex: 1;
+    min-height: 120px;
+    max-height: none;
+  }
+}
+
+/* Compact desktop / laptop screens (<= 780px height) */
+
+@media (min-width: 961px) and (max-height: 780px) {
+  .app > main:has(.status-layout) {
+    padding: 16px 20px 14px;
+  }
+
+  .app > main:has(.status-layout) > h1 {
+    font-size: 26px;
+    margin-bottom: 14px;
+  }
+
+  .app > main:has(.status-layout) > h1::after {
+    font-size: 12.5px;
+    margin-top: 2px;
+  }
+
+  .stats {
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .stat {
+    min-height: 74px;
+    padding: 11px 42px 11px 60px;
+  }
+
+  .stat::before {
+    width: 34px;
+    height: 34px;
+    left: 14px;
+  }
+
+  .stat::after {
+    width: 24px;
+    height: 24px;
+    right: 12px;
+  }
+
+  .stat strong {
+    font-size: 25px;
+  }
+
+  .list::before {
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .list li {
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+
+  .list::after {
+    height: 98px;
+    margin-bottom: 8px;
+  }
+
+  .charts {
+    padding: 14px 18px 12px;
+    gap: 9px;
+  }
+
+  .summary div {
+    min-height: 54px;
+    padding: 8px 10px 8px 42px;
+  }
+
+  .summary div::before {
+    width: 22px;
+    height: 22px;
+    left: 11px;
+  }
+
+  .summary strong {
+    font-size: 19px;
+  }
+}
+
+/* =========================================================
+   NARROW LAPTOP (961px–1240px)
+   ========================================================= */
+
+@media (max-width: 1240px) and (min-width: 961px) {
+  .stats {
+    gap: 12px;
+  }
+
+  .stat {
+    padding: 14px 40px 14px 58px;
+  }
+
+  .stat::before {
+    width: 34px;
+    height: 34px;
+    left: 13px;
+  }
+
+  .stat::after {
+    width: 22px;
+    height: 22px;
+    right: 11px;
+  }
+
+  .summary div {
+    padding: 9px 8px 9px 40px;
+  }
+
+  .summary div::before {
+    width: 22px;
+    height: 22px;
+    left: 10px;
+  }
+
+  .summary span {
+    font-size: 10.5px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE TABLET (<= 960px)
+   ========================================================= */
+
 @media (max-width: 960px) {
   .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .status-layout {
     grid-template-columns: 1fr;
     height: auto;
+    min-height: 0;
+  }
+
+  .list::after {
+    display: none;
   }
 
   .charts {
+    min-height: 430px;
     overflow: visible;
   }
 
   .charts svg {
-    max-height: none;
-    height: auto;
+    min-height: 210px;
   }
 }
 
-@media (max-width: 480px) {
+/* =========================================================
+   RESPONSIVE MOBILE (<= 600px)
+   ========================================================= */
+
+@media (max-width: 600px) {
+  .app > main:has(.status-layout) > h1 {
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+
+  .app > main:has(.status-layout) > h1::after {
+    font-size: 12px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat {
+    min-height: 82px;
+    padding: 12px 12px 12px 50px;
+    border-radius: 13px;
+  }
+
+  .stat::before {
+    width: 30px;
+    height: 30px;
+    left: 11px;
+  }
+
+  .stat::after {
+    display: none;
+  }
+
+  .stat strong {
+    font-size: 23px;
+  }
+
+  .stat span {
+    font-size: 11px;
+    white-space: normal;
+  }
+
+  .list::before {
+    height: 44px;
+    padding-right: 76px;
+  }
+
+  .list li {
+    padding: 11px 14px;
+    font-size: 13px;
+  }
+
+  .charts {
+    padding: 14px 12px;
+    min-height: 0;
+    border-radius: 14px;
+  }
+
+  .chart-head h3 {
+    font-size: 16.5px;
+  }
+
+  .chart-filter {
+    width: 100%;
+  }
+
+  .chart-head select,
+  .chart-filter input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .summary div {
+    min-height: 58px;
+    padding: 9px 10px 9px 40px;
+  }
+
+  .summary div::before {
+    width: 22px;
+    height: 22px;
+    left: 10px;
+  }
+
+  .summary strong {
+    font-size: 19px;
+  }
+
+  .summary span {
+    font-size: 10px;
+  }
+
+  .charts svg {
+    min-height: 190px;
+    max-height: 250px;
+  }
+
+  .legend {
+    gap: 12px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 380px) {
   .stats {
     grid-template-columns: 1fr;
   }
+
+  .summary div {
+    padding-left: 36px;
+  }
+
+  .summary div::before {
+    width: 20px;
+    height: 20px;
+    left: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat,
+  .progress div,
+  .bar-created,
+  .bar-done {
+    transition: none;
+  }
+}
+
+
+/* === Dashboard Desktop No-Scroll Fix === */
+@media (min-width: 961px) {
+  html:has(.status-layout),
+  body:has(.status-layout),
+  body:has(.status-layout) #root,
+  body:has(.status-layout) .app {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  body:has(.status-layout) .sidebar {
+    box-sizing: border-box;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .app > main:has(.status-layout) {
+    box-sizing: border-box;
+    height: 100dvh;
+    min-height: 0;
+    padding: 20px 24px 16px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .app > main:has(.status-layout) > .status-layout {
+    flex: 1 1 0;
+    min-height: 0;
+    height: auto;
+    overflow: hidden;
+  }
+
+  .app > main:has(.status-layout) .list,
+  .app > main:has(.status-layout) .charts {
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .app > main:has(.status-layout) .charts svg {
+    flex: 1 1 0;
+    min-height: 0;
+    height: 100%;
+    max-height: none;
+  }
+}
+
+/* === Fix: Urgent Dropdown hamesha Date-Wise Chart ke UPAR dikhe === */
+.stats {
+  position: relative;
+  z-index: 40;
+}
+
+.stat.has-urgent {
+  position: relative;
+  z-index: 50;
+}
+
+.stat.has-urgent:hover {
+  z-index: 60;
+}
+
+.urgent-list {
+  z-index: 1000;
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(4, 30, 20, 0.22);
+}
+
+.status-layout {
+  position: relative;
+  z-index: 1;
+}
+
+/* === Bulletproof Fix: Urgent Dropdown Date-Wise Chart ke UPAR === */
+.app > main:has(.status-layout) > .stats,
+.stats {
+  position: relative;
+  z-index: 40;
+  overflow: visible;
+}
+
+.app > main:has(.status-layout) > .stats .stat.has-urgent,
+.stat.has-urgent {
+  position: relative;
+  z-index: 50;
+  overflow: visible;
+}
+
+.app > main:has(.status-layout) > .stats .stat.has-urgent:hover,
+.stat.has-urgent:hover {
+  z-index: 60;
+}
+
+.stat.has-urgent .urgent-list {
+  position: absolute;
+  z-index: 1000;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(4, 30, 20, 0.22);
+}
+
+.app > main:has(.status-layout) > .status-layout,
+.status-layout {
+  position: relative;
+  z-index: 1;
 }
